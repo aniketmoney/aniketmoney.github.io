@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aniket's Weekends — Travel Journal</title>
+  <meta name="description" content="My Weekends — Aniket Sharma's travel journal: twelve Himalayan destinations from Shimla and Hatu Peak to Prashar Lake, Kareri Lake and Solang Valley, with photographs and videos."/>
+  <meta name="author" content="Aniket Sharma"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Aniket's Weekends — Travel Journal"/>
+  <meta property="og:description" content="Twelve destinations, photographs and videos from weekends in Himachal Pradesh."/>
+  <meta property="og:image" content="https://aniketmoney.github.io/Hatu2.jpeg"/>
+  <link rel="canonical" href="https://aniketmoney.github.io/weekends.html"/>
+  <script>
+    /* Progressive enhancement: `js` hides elements for entrance animation.
+       If motion.js has not started within 3s, the class is removed so nothing stays hidden. */
+    (function(){var d=document.documentElement;d.classList.add('js');
+      try{if(sessionStorage.getItem('pt')){d.classList.add('pt-in');sessionStorage.removeItem('pt');}}catch(e){}
+      setTimeout(function(){if(!window.__motionReady){d.classList.remove('js');}},3000);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="weekends.css"/>
+  <link rel="stylesheet" href="motion.css"/>
+</head>
+<body class="light-mode" data-curtain="Aniket">
+  <script>try{var t=localStorage.getItem('theme')||'light';document.body.className=t+'-mode';}catch(e){}</script>
+  <a class="skip-link" href="#trips">Skip to the trips</a>
+
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <a href="index.html" class="h-back" data-transition="Aniket">
+      <i class="fas fa-arrow-left"></i> Back to Portfolio
+    </a>
+    <div class="h-logo">&lt;Aniket<span class="ld">/</span>&gt;</div>
+    <div class="h-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="toggle-track">
+          <span class="toggle-icon sun"><i class="fas fa-sun"></i></span>
+          <span class="toggle-icon moon"><i class="fas fa-moon"></i></span>
+          <span class="toggle-thumb"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="trips-hero">
+    <div class="th-inner">
+      <div class="th-eyebrow reveal">travel journal</div>
+      <h1 data-split>My <em>Weekends</em></h1>
+      <p class="reveal">
+        Nine months, twelve destinations, countless moments captured between study sessions
+        and coding sprints. This is where I go when I close the laptop.
+      </p>
+      <div class="th-stats">
+        <div class="ths-item"><span class="ths-val" data-target="12">12</span><span class="ths-lbl">Destinations</span></div>
+        <div class="ths-item"><span class="ths-val" data-target="9">9</span><span class="ths-lbl">Months</span></div>
+        <div class="ths-item"><span class="ths-val">∞</span><span class="ths-lbl">Memories</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORIZONTAL TIMELINE -->
+  <nav class="timeline-nav" id="timelineNav" aria-label="Trip timeline">
+    <button class="tn-arrow tn-prev" type="button" aria-label="Scroll timeline left"><i class="fas fa-chevron-left"></i></button>
+    <div class="tn-scroll" id="tnScroll">
+      <div class="tn-inner" id="tnInner">
+        <span class="tn-rail" aria-hidden="true"><span class="tn-progress"></span></span>
+        <span class="tn-marker" aria-hidden="true"></span>
+      <a class="tn-item active" href="#trip1" data-target="trip1" aria-current="step">
+        <span class="tn-dot" aria-hidden="true"></span>
+        <span class="tn-text"><span class="tn-month">Jun 2025</span><span class="tn-place">Shimla</span></span>
+      </a>
+      <a class="tn-item" href="#trip2" data-target="trip2">
+        <span class="tn-dot" aria-hidden="true"></span>
+        <span class="tn-text"><span class="tn-month">Aug 2025</span><span class="tn-place">Hatu Peak</span></span>
+      </a>
+      <a class="tn-item" href="#trip3" data-target="trip3">
+        <span class="tn-dot" aria-hidden="true"></span>
+        <span class="tn-text"><span class="tn-month">Aug 2025</span><span class="tn-place">Mandi</span></span>
+      </a>
+      <a class="tn-item" href="#trip4" data-target="trip4">
+        <span class="tn-dot" aria-hidden="true"></span>
+        <span class="tn-text"><span class="tn-month">Sep 2025</span><span class="tn-place">Prashar Lake</span></span>
+      </a>
+      <a class="tn-item" href="#trip5" data-target="trip5">
+        <span class="tn-dot" aria-hidden="true"></span>
+        <span class="tn-text"><span class="tn-month">Nov 2025</span><span class="tn-place">Kareri Lake</span></span>
+      </a>
+      <a class="tn-item" href="#trip6" data-target="trip6">
+        <span class="tn-dot" aria-hidden="true"></span>
+        <span class="tn-text"><span class="tn-month">Jan 2026</span><span class="tn-place">Kufri</span></span>
+      </a>
+      <a class="tn-item" href="#trip7" data-target="trip7">
+        <span class="tn-dot" aria-hidden="true"></span>
+        <span class="tn-text"><span class="tn-month">Mar 2026</span><span class="tn-place">Manali</span></span>
+      </a>
+      <a class="tn-item is-tbd" href="#trip8" data-target="trip8">
+        <span class="tn-dot" aria-hidden="true"></span>
+        <span class="tn-text"><span class="tn-month">With Hatu Peak</span><span class="tn-place">Narkanda</span></span>
+      </a>
+      <a class="tn-item is-tbd" href="#trip9" data-target="trip9">
+        <span class="tn-dot" aria-hidden="true"></span>
+        <span class="tn-text"><span class="tn-month">Date TBA</span><span class="tn-place">Sissu</span></span>
+      </a>
+      <a class="tn-item is-tbd" href="#trip10" data-target="trip10">
+        <span class="tn-dot" aria-hidden="true"></span>
+        <span class="tn-text"><span class="tn-month">Date TBA</span><span class="tn-place">Atal Tunnel</span></span>
+      </a>
+      <a class="tn-item is-tbd" href="#trip11" data-target="trip11">
+        <span class="tn-dot" aria-hidden="true"></span>
+        <span class="tn-text"><span class="tn-month">Date TBA</span><span class="tn-place">Beas Kund</span></span>
+      </a>
+      <a class="tn-item is-tbd" href="#trip12" data-target="trip12">
+        <span class="tn-dot" aria-hidden="true"></span>
+        <span class="tn-text"><span class="tn-month">Date TBA</span><span class="tn-place">Kamru Nag</span></span>
+      </a>
+      </div>
+    </div>
+    <button class="tn-arrow tn-next" type="button" aria-label="Scroll timeline right"><i class="fas fa-chevron-right"></i></button>
+  </nav>
+
+  <!-- TRIPS -->
+  <main class="trips-container" id="trips">
+
+    <!-- ── TRIP 1: Shimla ── -->
+    <section class="trip-section" id="trip1" data-cover="Shimla4.jpeg" aria-labelledby="trip1-title">
+      <span class="trip-line" aria-hidden="true"></span>
+      <div class="trip-header">
+        <div class="trip-left">
+          <div class="trip-chapter" aria-hidden="true">01 / 12</div>
+          <div class="trip-month reveal">June 2025</div>
+          <h2 class="trip-title" id="trip1-title" data-split>Shimla</h2>
+          <div class="trip-subtitle reveal">Shimla · Himachal Pradesh, India</div>
+          <p class="trip-desc reveal">Sudden trip are best, they bring the most unexpected joys.
+            One such weekend, we packed our bags and headed to Shimla with zero plans.
+            The city welcomed us with its misty mornings, bustling markets, and serene temples.
+            From sipping hot tea at Mall Road to exploring the ancient Jhakhu Temple,
+            every moment was a delightful surprise. Shimla, you were the perfect escape from the routine.
+            The Journey was with Sourabh, my childhood friend and partner in crime for all spontaneous adventures.</p>
+        </div>
+        <div class="trip-meta reveal">
+          <span class="tm-chip"><i class="fas fa-calendar-alt"></i> June 2025</span>
+          <span class="tm-chip"><i class="fas fa-map-marker-alt"></i> Himachal Pradesh, India</span>
+          <span class="tm-chip"><i class="fas fa-clock"></i> 2 days</span>
+        </div>
+      </div>
+      <div class="media-grid">
+        <figure class="media-item reveal-mask tall" data-lb tabindex="0" role="button" aria-label="Open photo: Jhakhu Temple" style="--i:0">
+          <img src="Shimla4.jpeg" alt="Jhakhu Temple" width="1347" height="1600" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">Jhakhu Temple</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: Capturing night view of Mall road Shimla was must." style="--i:1">
+          <img src="Shimla1.jpeg" alt="Capturing night view of Mall road Shimla was must." width="1600" height="1200" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">Capturing night view of Mall road Shimla was must.</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: The energy never fades if you are doing your favourite thing" style="--i:2">
+          <img src="Shimla2.jpeg" alt="The energy never fades if you are doing your favourite thing" width="1200" height="1600" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">The energy never fades if you are doing your favourite thing</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask is-video" style="--i:3">
+          <video src="Shimlavideo.mp4" poster="posters/shimla.jpg" controls preload="none" playsinline aria-label="When weather seems like this, its ok to roam"></video>
+          <figcaption class="media-caption">When weather seems like this, its ok to roam</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: Photo from this trip" style="--i:4">
+          <img src="Shimla3.jpeg" alt="Photo from this trip" width="1200" height="1600" loading="lazy" decoding="async" data-parallax="5"/>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── TRIP 2: Hatu Peak ── -->
+    <section class="trip-section" id="trip2" data-cover="Hatu2.jpeg" aria-labelledby="trip2-title">
+      <span class="trip-line" aria-hidden="true"></span>
+      <div class="trip-header">
+        <div class="trip-left">
+          <div class="trip-chapter" aria-hidden="true">02 / 12</div>
+          <div class="trip-month reveal">August 2025</div>
+          <h2 class="trip-title" id="trip2-title" data-split>Hatu Peak</h2>
+          <div class="trip-subtitle reveal">Narkanda · Himachal Pardesh, India</div>
+          <p class="trip-desc reveal">This time our aim was to go above 3000 metre and explore the breathtaking views of the Narkanda region.</p>
+        </div>
+        <div class="trip-meta reveal">
+          <span class="tm-chip"><i class="fas fa-calendar-alt"></i> August 2025</span>
+          <span class="tm-chip"><i class="fas fa-map-marker-alt"></i> Himachal Pradesh, India</span>
+          <span class="tm-chip"><i class="fas fa-clock"></i> 2 days</span>
+          <a class="tm-chip tm-link" href="#trip8" data-goto="trip8"><i class="fas fa-link"></i> Also see Narkanda</a>
+        </div>
+      </div>
+      <div class="media-grid grid-4">
+        <figure class="media-item reveal-mask wide" data-lb tabindex="0" role="button" aria-label="Open photo: This type of shot is must when mountains are in focus" style="--i:0">
+          <img src="Hatu2.jpeg" alt="This type of shot is must when mountains are in focus" width="1600" height="1583" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">This type of shot is must when mountains are in focus</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: Hatu Mata Temple" style="--i:1">
+          <img src="Hatu1.jpeg" alt="Hatu Mata Temple" width="960" height="1280" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">Hatu Mata Temple</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: A shot where Sanjouli is in background." style="--i:2">
+          <img src="Hatu3.jpeg" alt="A shot where Sanjouli is in background." width="720" height="1280" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">A shot where Sanjouli is in background. </figcaption>
+        </figure>
+        <figure class="media-item reveal-mask is-video" style="--i:3">
+          <video src="Hatuvideo.mp4" poster="posters/hatu.jpg" controls preload="none" playsinline aria-label="Have look at Panaromic view of Dhauladhar range"></video>
+          <figcaption class="media-caption">Have look at Panaromic view of Dhauladhar range</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: Me showing the elevation" style="--i:4">
+          <img src="Hatu4.jpeg" alt="Me showing the elevation" width="641" height="1175" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">Me showing the elevation </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── TRIP 3: Mandi ── -->
+    <section class="trip-section" id="trip3" data-cover="Mandi2.jpeg" aria-labelledby="trip3-title">
+      <span class="trip-line" aria-hidden="true"></span>
+      <div class="trip-header">
+        <div class="trip-left">
+          <div class="trip-chapter" aria-hidden="true">03 / 12</div>
+          <div class="trip-month reveal">August 2025</div>
+          <h2 class="trip-title" id="trip3-title" data-split>Mandi</h2>
+          <div class="trip-subtitle reveal">Mandi · Himachal Pradesh, India</div>
+          <p class="trip-desc reveal">Mandi, often called the 'Varanasi of the Hills', is a blend of spirituality and culture.
+            The town's ancient temples, vibrant bazaars, and the serene Beas River create a unique charm.
+            We wandered through the narrow lanes, discovering hidden cafes and local art.
+            The highlight was witnessing the evening aarti by the river, where chants and diyas filled the air with mysticism.
+            Mandi, you were a soulful escape that touched our hearts. </p>
+        </div>
+        <div class="trip-meta reveal">
+          <span class="tm-chip"><i class="fas fa-calendar-alt"></i> August 2025</span>
+          <span class="tm-chip"><i class="fas fa-map-marker-alt"></i> Himachal Pradesh, India</span>
+          <span class="tm-chip"><i class="fas fa-clock"></i> 2 days</span>
+        </div>
+      </div>
+      <div class="media-grid grid-4">
+        <figure class="media-item reveal-mask wide" data-lb tabindex="0" role="button" aria-label="Open photo: Panaromic view of Pandoh Dam" style="--i:0">
+          <img src="Mandi2.jpeg" alt="Panaromic view of Pandoh Dam" width="1280" height="960" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">Panaromic view of Pandoh Dam</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: Random shot by Sourabh, and somehow it turned out great!" style="--i:1">
+          <img src="Mandi1.jpeg" alt="Random shot by Sourabh, and somehow it turned out great!" width="960" height="1280" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">Random shot by Sourabh, and somehow it turned out great!</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: Had to show the terrains after Mandi" style="--i:2">
+          <img src="Mandi3.jpeg" alt="Had to show the terrains after Mandi" width="960" height="1280" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">Had to show the terrains after Mandi</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask is-video" style="--i:3">
+          <video src="Mandivideo.mp4" poster="posters/mandi.jpg" controls preload="none" playsinline aria-label="Hello friend! Isn&#x27;t the view stunning?"></video>
+          <figcaption class="media-caption">Hello friend! Isn&#x27;t the view stunning?</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask wide" data-lb tabindex="0" role="button" aria-label="Open photo: Photo from this trip" style="--i:4">
+          <img src="Mandi4.jpeg" alt="Photo from this trip" width="1280" height="960" loading="lazy" decoding="async" data-parallax="5"/>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── TRIP 4: Prashar Lake ── -->
+    <section class="trip-section" id="trip4" data-cover="p1.jpeg" aria-labelledby="trip4-title">
+      <span class="trip-line" aria-hidden="true"></span>
+      <div class="trip-header">
+        <div class="trip-left">
+          <div class="trip-chapter" aria-hidden="true">04 / 12</div>
+          <div class="trip-month reveal">September 2025</div>
+          <h2 class="trip-title" id="trip4-title" data-split>Prashar Lake</h2>
+          <div class="trip-subtitle reveal">Mandi · Himachal Pradesh, India</div>
+          <p class="trip-desc reveal">A lake which shows the history. A lake which have mysteries. Prashar Lake is located at an altitude of approximately 2,730 meters (8,957–8,960) feet above sea level in the
+             Mandi district of Himachal Pradesh, India. This high-altitude lake is known for its surrounding Dhauladhar range views, a mysterious floating island, and a 13th-century pagoda-style temple</p>
+        </div>
+        <div class="trip-meta reveal">
+          <span class="tm-chip"><i class="fas fa-calendar-alt"></i> September 2025</span>
+          <span class="tm-chip"><i class="fas fa-map-marker-alt"></i> Himachal Pradesh, India</span>
+          <span class="tm-chip"><i class="fas fa-clock"></i> 3 days</span>
+        </div>
+      </div>
+      <div class="media-grid">
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: The temple of Rishi Prashar" style="--i:0">
+          <img src="p1.jpeg" alt="The temple of Rishi Prashar" width="960" height="1280" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">The temple of Rishi Prashar</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: Panaromic view of lake and temple" style="--i:1">
+          <img src="p2.jpeg" alt="Panaromic view of lake and temple" width="960" height="1280" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">Panaromic view of lake and temple</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask is-video" style="--i:2">
+          <video src="pv.mp4" poster="posters/prashar.jpg" controls preload="none" playsinline aria-label="The shot from same level as the temple."></video>
+          <figcaption class="media-caption">The shot from same level as the temple.</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: A shot by random person of mine and Sourabh." style="--i:3">
+          <img src="p3.jpeg" alt="A shot by random person of mine and Sourabh." width="1007" height="1280" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">A shot by random person of mine and Sourabh.</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask wide" data-lb tabindex="0" role="button" aria-label="Open photo: The peace of the lake can be described by this picture." style="--i:4">
+          <img src="p4.jpeg" alt="The peace of the lake can be described by this picture." width="1280" height="960" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">The peace of the lake can be described by this picture.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── TRIP 5: Kareri Lake ── -->
+    <section class="trip-section" id="trip5" data-cover="k1.jpeg" aria-labelledby="trip5-title">
+      <span class="trip-line" aria-hidden="true"></span>
+      <div class="trip-header">
+        <div class="trip-left">
+          <div class="trip-chapter" aria-hidden="true">05 / 12</div>
+          <div class="trip-month reveal">November 2025</div>
+          <h2 class="trip-title" id="trip5-title" data-split>Kareri Lake</h2>
+          <div class="trip-subtitle reveal">Gaggal · Himachal Pradesh, India</div>
+          <p class="trip-desc reveal">Tucked in the Dhauladhar range near Dharamshala, Kareri Lake is a pristine alpine gem known for its crystal-clear waters and scenic trekking trails,
+             offering breathtaking views, peaceful surroundings, and a refreshing escape into nature.</p>
+        </div>
+        <div class="trip-meta reveal">
+          <span class="tm-chip"><i class="fas fa-calendar-alt"></i> November 2025</span>
+          <span class="tm-chip"><i class="fas fa-map-marker-alt"></i> Himachal Pradesh, India</span>
+          <span class="tm-chip"><i class="fas fa-clock"></i> 2 days</span>
+        </div>
+      </div>
+      <div class="media-grid">
+        <figure class="media-item reveal-mask tall" data-lb tabindex="0" role="button" aria-label="Open photo: Me in front of Kareri lake" style="--i:0">
+          <img src="k1.jpeg" alt="Me in front of Kareri lake" width="960" height="1280" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">Me in front of Kareri lake</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: If the trail looks like this, you&#x27;ll never get bored from the journey" style="--i:1">
+          <img src="k2.jpeg" alt="If the trail looks like this, you&#x27;ll never get bored from the journey" width="960" height="1280" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">If the trail looks like this, you&#x27;ll never get bored from the journey</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: Sun is shining, so why not a great click?" style="--i:2">
+          <img src="k3.jpeg" alt="Sun is shining, so why not a great click?" width="960" height="1280" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">Sun is shining, so why not a great click?</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask is-video" style="--i:3">
+          <video src="kv.mp4" poster="posters/kareri.jpg" controls preload="none" playsinline aria-label="A timelapse of me with my friends"></video>
+          <figcaption class="media-caption">A timelapse of me with my friends</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: A beautiful crossing, mid journey." style="--i:4">
+          <img src="k4.jpeg" alt="A beautiful crossing, mid journey." width="1280" height="960" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">A beautiful crossing, mid journey.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── TRIP 6: Kufri ── -->
+    <section class="trip-section" id="trip6" data-cover="ku1.jpeg" aria-labelledby="trip6-title">
+      <span class="trip-line" aria-hidden="true"></span>
+      <div class="trip-header">
+        <div class="trip-left">
+          <div class="trip-chapter" aria-hidden="true">06 / 12</div>
+          <div class="trip-month reveal">January 2026</div>
+          <h2 class="trip-title" id="trip6-title" data-split>Kufri</h2>
+          <div class="trip-subtitle reveal">Kufri · Himachal Pradesh, India</div>
+          <p class="trip-desc reveal">Nestled near Shimla, Kufri sits at an elevation of about 2,510 meters, known for its snowy winters and scenic Himalayan views.
+            From horse rides to skiing, it offers adventure and calm—perfect for a refreshing mountain escape.</p>
+        </div>
+        <div class="trip-meta reveal">
+          <span class="tm-chip"><i class="fas fa-calendar-alt"></i> January 2026</span>
+          <span class="tm-chip"><i class="fas fa-map-marker-alt"></i> Himachal Pradesh, India</span>
+          <span class="tm-chip"><i class="fas fa-clock"></i> 2 days</span>
+        </div>
+      </div>
+      <div class="media-grid grid-2">
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: The picture itself describe the destination." style="--i:0">
+          <img src="ku1.jpeg" alt="The picture itself describe the destination." width="960" height="1280" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">The picture itself describe the destination.</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: Me blocking sceninc view for you." style="--i:1">
+          <img src="ku2.jpeg" alt="Me blocking sceninc view for you." width="1280" height="960" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">Me blocking sceninc view for you.</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask is-video" style="--i:2">
+          <video src="kuv.mp4" poster="posters/kufri.jpg" controls preload="none" playsinline aria-label="The road to Kufri, black ice teach me to its ok to fall, if you are willing to rise"></video>
+          <figcaption class="media-caption">The road to Kufri, black ice teach me to its ok to fall, if you are willing to rise</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: A panaromic from this journey is also must, so why not?" style="--i:3">
+          <img src="ku4.jpeg" alt="A panaromic from this journey is also must, so why not?" width="960" height="1280" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">A panaromic from this journey is also must, so why not?</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── TRIP 7: Solang Valley ── -->
+    <section class="trip-section" id="trip7" data-cover="m1.jpeg" aria-labelledby="trip7-title">
+      <span class="trip-line" aria-hidden="true"></span>
+      <div class="trip-header">
+        <div class="trip-left">
+          <div class="trip-chapter" aria-hidden="true">07 / 12</div>
+          <div class="trip-month reveal">March 2026</div>
+          <h2 class="trip-title" id="trip7-title" data-split>Solang Valley</h2>
+          <div class="trip-subtitle reveal">Manali · Himachal Pradesh, India</div>
+          <p class="trip-desc reveal">Surrounded by snow-capped peaks, Solang Valley is a paradise for adventure lovers, offering skiing, paragliding, and stunning Himalayan views in every season.
+
+Known as the “Varanasi of Himachal,” Mandi is rich in culture and temples, set along the Beas River, blending scenic beauty with a deep spiritual and historical charm.</p>
+        </div>
+        <div class="trip-meta reveal">
+          <span class="tm-chip"><i class="fas fa-calendar-alt"></i> March 2026</span>
+          <span class="tm-chip"><i class="fas fa-map-marker-alt"></i> Himachal Pradesh, India</span>
+          <span class="tm-chip"><i class="fas fa-clock"></i> 2 days</span>
+        </div>
+      </div>
+      <div class="media-grid">
+        <figure class="media-item reveal-mask wide" data-lb tabindex="0" role="button" aria-label="Open photo: The picture is of the path to Anjani Mahadev Temple." style="--i:0">
+          <img src="m1.jpeg" alt="The picture is of the path to Anjani Mahadev Temple." width="1600" height="900" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">The picture is of the path to Anjani Mahadev Temple.</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: Mountains covered with snow." style="--i:1">
+          <img src="m2.jpeg" alt="Mountains covered with snow." width="960" height="1280" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">Mountains covered with snow.</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask is-video" style="--i:2">
+          <video src="mv.mp4" poster="posters/manali.jpg" controls preload="none" playsinline aria-label="Pahadon ke uss paar waali duniyaa!!!!"></video>
+          <figcaption class="media-caption">Pahadon ke uss paar waali duniyaa!!!!</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: In the heart of the Himalayas, where every turn reveals a new wonder. The Hidimba devi Temple." style="--i:3">
+          <img src="m3.jpeg" alt="In the heart of the Himalayas, where every turn reveals a new wonder. The Hidimba devi Temple." width="960" height="1280" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">In the heart of the Himalayas, where every turn reveals a new wonder. The Hidimba devi Temple.</figcaption>
+        </figure>
+        <figure class="media-item reveal-mask" data-lb tabindex="0" role="button" aria-label="Open photo: Messy hairs but not the journey." style="--i:4">
+          <img src="m44.jpeg" alt="Messy hairs but not the journey." width="960" height="1280" loading="lazy" decoding="async" data-parallax="5"/>
+          <figcaption class="media-caption">Messy hairs but not the journey.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── TRIP 8: Narkanda (NEW — placeholder) ──
+         HOW TO FILL THIS IN
+         1. Upload photos (e.g. narkanda1.jpeg … narkanda4.jpeg) and a video (e.g. narkandavideo.mp4) to the repo root.
+         2. Open trips-extra.json and add the date, duration, description and the file names for "narkanda".
+            The page picks them up automatically — no HTML changes needed.
+         3. Optional: add a poster image for the video, e.g. posters/narkanda.jpg, and list it as "poster". -->
+    <section class="trip-section is-new" id="trip8" data-cover="" aria-labelledby="trip8-title">
+      <span class="trip-line" aria-hidden="true"></span>
+      <div class="trip-header">
+        <div class="trip-left">
+          <div class="trip-chapter" aria-hidden="true">08 / 12</div>
+          <div class="trip-month reveal">With Hatu Peak · date to be confirmed</div>
+          <h2 class="trip-title" id="trip8-title" data-split>Narkanda</h2>
+          <div class="trip-subtitle reveal">Narkanda · Himachal Pradesh, India</div>
+          <p class="trip-desc is-placeholder reveal">Your story for Narkanda goes here. Add what you did, who you went with, and what you remember.</p>
+        </div>
+        <div class="trip-meta reveal">
+          <span class="tm-chip is-tbd"><i class="fas fa-calendar-alt"></i> Same trip as Hatu Peak</span>
+          <span class="tm-chip"><i class="fas fa-map-marker-alt"></i> Himachal Pradesh, India</span>
+          <span class="tm-chip is-tbd"><i class="fas fa-clock"></i> Duration to be added</span>
+        </div>
+      </div>
+      <a class="linked-trip" href="#trip2" data-goto="trip2">
+        <span class="lt-icon"><i class="fas fa-link"></i></span>
+        <span class="lt-text"><strong>Part of the Hatu Peak journey</strong>
+          Narkanda is the base for the Hatu Peak trip, so those photos and the video live under Hatu Peak rather than being repeated here.
+          Add any Narkanda-only photos below.</span>
+        <i class="fas fa-arrow-up lt-arrow"></i>
+      </a>
+      <div class="media-grid grid-4" data-slug="narkanda">
+        <figure class="media-item reveal-mask is-placeholder wide" data-placeholder="photo" data-file="narkanda1.jpeg" data-caption="" style="--i:0">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 1 coming soon<br/><code>narkanda1.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder" data-placeholder="photo" data-file="narkanda2.jpeg" data-caption="" style="--i:1">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 2 coming soon<br/><code>narkanda2.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder" data-placeholder="photo" data-file="narkanda3.jpeg" data-caption="" style="--i:2">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 3 coming soon<br/><code>narkanda3.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder" data-placeholder="photo" data-file="narkanda4.jpeg" data-caption="" style="--i:3">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 4 coming soon<br/><code>narkanda4.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder is-video" data-placeholder="video" data-file="narkandavideo.mp4" data-poster="" data-caption="" style="--i:4">
+          <div class="video-slot"><div class="vs-play"><i class="fas fa-play"></i></div><div class="vs-name">Video coming soon</div><div class="vs-label"><code>narkandavideo.mp4</code></div></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── TRIP 9: Sissu (NEW — placeholder) ──
+         HOW TO FILL THIS IN
+         1. Upload photos (e.g. sissu1.jpeg … sissu4.jpeg) and a video (e.g. sissuvideo.mp4) to the repo root.
+         2. Open trips-extra.json and add the date, duration, description and the file names for "sissu".
+            The page picks them up automatically — no HTML changes needed.
+         3. Optional: add a poster image for the video, e.g. posters/sissu.jpg, and list it as "poster". -->
+    <section class="trip-section is-new" id="trip9" data-cover="" aria-labelledby="trip9-title">
+      <span class="trip-line" aria-hidden="true"></span>
+      <div class="trip-header">
+        <div class="trip-left">
+          <div class="trip-chapter" aria-hidden="true">09 / 12</div>
+          <div class="trip-month reveal">Date to be added</div>
+          <h2 class="trip-title" id="trip9-title" data-split>Sissu</h2>
+          <div class="trip-subtitle reveal">Sissu · Lahaul Valley, Himachal Pradesh, India</div>
+          <p class="trip-desc is-placeholder reveal">Your story for Sissu goes here. Add what you did, who you went with, and what you remember.</p>
+        </div>
+        <div class="trip-meta reveal">
+          <span class="tm-chip is-tbd"><i class="fas fa-calendar-alt"></i> Date to be added</span>
+          <span class="tm-chip"><i class="fas fa-map-marker-alt"></i> Himachal Pradesh, India</span>
+          <span class="tm-chip is-tbd"><i class="fas fa-clock"></i> Duration to be added</span>
+        </div>
+      </div>
+      <div class="media-grid grid-4" data-slug="sissu">
+        <figure class="media-item reveal-mask is-placeholder wide" data-placeholder="photo" data-file="sissu1.jpeg" data-caption="" style="--i:0">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 1 coming soon<br/><code>sissu1.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder" data-placeholder="photo" data-file="sissu2.jpeg" data-caption="" style="--i:1">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 2 coming soon<br/><code>sissu2.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder" data-placeholder="photo" data-file="sissu3.jpeg" data-caption="" style="--i:2">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 3 coming soon<br/><code>sissu3.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder" data-placeholder="photo" data-file="sissu4.jpeg" data-caption="" style="--i:3">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 4 coming soon<br/><code>sissu4.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder is-video" data-placeholder="video" data-file="sissuvideo.mp4" data-poster="" data-caption="" style="--i:4">
+          <div class="video-slot"><div class="vs-play"><i class="fas fa-play"></i></div><div class="vs-name">Video coming soon</div><div class="vs-label"><code>sissuvideo.mp4</code></div></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── TRIP 10: Atal Tunnel (NEW — placeholder) ──
+         HOW TO FILL THIS IN
+         1. Upload photos (e.g. atal1.jpeg … atal4.jpeg) and a video (e.g. atalvideo.mp4) to the repo root.
+         2. Open trips-extra.json and add the date, duration, description and the file names for "atal".
+            The page picks them up automatically — no HTML changes needed.
+         3. Optional: add a poster image for the video, e.g. posters/atal.jpg, and list it as "poster". -->
+    <section class="trip-section is-new" id="trip10" data-cover="" aria-labelledby="trip10-title">
+      <span class="trip-line" aria-hidden="true"></span>
+      <div class="trip-header">
+        <div class="trip-left">
+          <div class="trip-chapter" aria-hidden="true">10 / 12</div>
+          <div class="trip-month reveal">Date to be added</div>
+          <h2 class="trip-title" id="trip10-title" data-split>Atal Tunnel</h2>
+          <div class="trip-subtitle reveal">Atal Tunnel · Rohtang, Himachal Pradesh, India</div>
+          <p class="trip-desc is-placeholder reveal">Your story for Atal Tunnel goes here. Add what you did, who you went with, and what you remember.</p>
+        </div>
+        <div class="trip-meta reveal">
+          <span class="tm-chip is-tbd"><i class="fas fa-calendar-alt"></i> Date to be added</span>
+          <span class="tm-chip"><i class="fas fa-map-marker-alt"></i> Himachal Pradesh, India</span>
+          <span class="tm-chip is-tbd"><i class="fas fa-clock"></i> Duration to be added</span>
+        </div>
+      </div>
+      <div class="media-grid grid-4" data-slug="atal">
+        <figure class="media-item reveal-mask is-placeholder wide" data-placeholder="photo" data-file="atal1.jpeg" data-caption="" style="--i:0">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 1 coming soon<br/><code>atal1.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder" data-placeholder="photo" data-file="atal2.jpeg" data-caption="" style="--i:1">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 2 coming soon<br/><code>atal2.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder" data-placeholder="photo" data-file="atal3.jpeg" data-caption="" style="--i:2">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 3 coming soon<br/><code>atal3.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder" data-placeholder="photo" data-file="atal4.jpeg" data-caption="" style="--i:3">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 4 coming soon<br/><code>atal4.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder is-video" data-placeholder="video" data-file="atalvideo.mp4" data-poster="" data-caption="" style="--i:4">
+          <div class="video-slot"><div class="vs-play"><i class="fas fa-play"></i></div><div class="vs-name">Video coming soon</div><div class="vs-label"><code>atalvideo.mp4</code></div></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── TRIP 11: Beas Kund (NEW — placeholder) ──
+         HOW TO FILL THIS IN
+         1. Upload photos (e.g. beaskund1.jpeg … beaskund4.jpeg) and a video (e.g. beaskundvideo.mp4) to the repo root.
+         2. Open trips-extra.json and add the date, duration, description and the file names for "beaskund".
+            The page picks them up automatically — no HTML changes needed.
+         3. Optional: add a poster image for the video, e.g. posters/beaskund.jpg, and list it as "poster". -->
+    <section class="trip-section is-new" id="trip11" data-cover="" aria-labelledby="trip11-title">
+      <span class="trip-line" aria-hidden="true"></span>
+      <div class="trip-header">
+        <div class="trip-left">
+          <div class="trip-chapter" aria-hidden="true">11 / 12</div>
+          <div class="trip-month reveal">Date to be added</div>
+          <h2 class="trip-title" id="trip11-title" data-split>Beas Kund</h2>
+          <div class="trip-subtitle reveal">Beas Kund · Kullu, Himachal Pradesh, India</div>
+          <p class="trip-desc is-placeholder reveal">Your story for Beas Kund goes here. Add what you did, who you went with, and what you remember.</p>
+        </div>
+        <div class="trip-meta reveal">
+          <span class="tm-chip is-tbd"><i class="fas fa-calendar-alt"></i> Date to be added</span>
+          <span class="tm-chip"><i class="fas fa-map-marker-alt"></i> Himachal Pradesh, India</span>
+          <span class="tm-chip is-tbd"><i class="fas fa-clock"></i> Duration to be added</span>
+        </div>
+      </div>
+      <div class="media-grid grid-4" data-slug="beaskund">
+        <figure class="media-item reveal-mask is-placeholder wide" data-placeholder="photo" data-file="beaskund1.jpeg" data-caption="" style="--i:0">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 1 coming soon<br/><code>beaskund1.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder" data-placeholder="photo" data-file="beaskund2.jpeg" data-caption="" style="--i:1">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 2 coming soon<br/><code>beaskund2.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder" data-placeholder="photo" data-file="beaskund3.jpeg" data-caption="" style="--i:2">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 3 coming soon<br/><code>beaskund3.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder" data-placeholder="photo" data-file="beaskund4.jpeg" data-caption="" style="--i:3">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 4 coming soon<br/><code>beaskund4.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder is-video" data-placeholder="video" data-file="beaskundvideo.mp4" data-poster="" data-caption="" style="--i:4">
+          <div class="video-slot"><div class="vs-play"><i class="fas fa-play"></i></div><div class="vs-name">Video coming soon</div><div class="vs-label"><code>beaskundvideo.mp4</code></div></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── TRIP 12: Kamru Nag (NEW — placeholder) ──
+         HOW TO FILL THIS IN
+         1. Upload photos (e.g. kamrunag1.jpeg … kamrunag4.jpeg) and a video (e.g. kamrunagvideo.mp4) to the repo root.
+         2. Open trips-extra.json and add the date, duration, description and the file names for "kamrunag".
+            The page picks them up automatically — no HTML changes needed.
+         3. Optional: add a poster image for the video, e.g. posters/kamrunag.jpg, and list it as "poster". -->
+    <section class="trip-section is-new" id="trip12" data-cover="" aria-labelledby="trip12-title">
+      <span class="trip-line" aria-hidden="true"></span>
+      <div class="trip-header">
+        <div class="trip-left">
+          <div class="trip-chapter" aria-hidden="true">12 / 12</div>
+          <div class="trip-month reveal">Date to be added</div>
+          <h2 class="trip-title" id="trip12-title" data-split>Kamru Nag</h2>
+          <div class="trip-subtitle reveal">Kamru Nag · Mandi, Himachal Pradesh, India</div>
+          <p class="trip-desc is-placeholder reveal">Your story for Kamru Nag goes here. Add what you did, who you went with, and what you remember.</p>
+        </div>
+        <div class="trip-meta reveal">
+          <span class="tm-chip is-tbd"><i class="fas fa-calendar-alt"></i> Date to be added</span>
+          <span class="tm-chip"><i class="fas fa-map-marker-alt"></i> Himachal Pradesh, India</span>
+          <span class="tm-chip is-tbd"><i class="fas fa-clock"></i> Duration to be added</span>
+        </div>
+      </div>
+      <div class="media-grid grid-4" data-slug="kamrunag">
+        <figure class="media-item reveal-mask is-placeholder wide" data-placeholder="photo" data-file="kamrunag1.jpeg" data-caption="" style="--i:0">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 1 coming soon<br/><code>kamrunag1.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder" data-placeholder="photo" data-file="kamrunag2.jpeg" data-caption="" style="--i:1">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 2 coming soon<br/><code>kamrunag2.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder" data-placeholder="photo" data-file="kamrunag3.jpeg" data-caption="" style="--i:2">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 3 coming soon<br/><code>kamrunag3.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder" data-placeholder="photo" data-file="kamrunag4.jpeg" data-caption="" style="--i:3">
+          <div class="img-slot"><i class="fas fa-image"></i><div class="img-slot-label">Photo 4 coming soon<br/><code>kamrunag4.jpeg</code></div></div>
+        </figure>
+        <figure class="media-item reveal-mask is-placeholder is-video" data-placeholder="video" data-file="kamrunagvideo.mp4" data-poster="" data-caption="" style="--i:4">
+          <div class="video-slot"><div class="vs-play"><i class="fas fa-play"></i></div><div class="vs-name">Video coming soon</div><div class="vs-label"><code>kamrunagvideo.mp4</code></div></div>
+        </figure>
+      </div>
+    </section>
+
+  </main><!-- /trips-container -->
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="lightbox.js" defer></script>
+  <script src="motion.js"></script>
+  <script src="weekends.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "_help": "Fill in details for the five new destinations here. After uploading photos/videos to the repo root, list their file names below. Leave a value empty ('' or []) to keep the placeholder. No code changes needed.",
+  "narkanda": {
+    "date": "",
+    "duration": "",
+    "description": "",
+    "photos": [],
+    "video": { "file": "", "poster": "", "caption": "" }
+  },
+  "sissu": {
+    "date": "",
+    "duration": "",
+    "description": "",
+    "photos": [],
+    "video": { "file": "", "poster": "", "caption": "" }
+  },
+  "atal": {
+    "date": "",
+    "duration": "",
+    "description": "",
+    "photos": [],
+    "video": { "file": "", "poster": "", "caption": "" }
+  },
+  "beaskund": {
+    "date": "",
+    "duration": "",
+    "description": "",
+    "photos": [],
+    "video": { "file": "", "poster": "", "caption": "" }
+  },
+  "kamrunag": {
+    "date": "",
+    "duration": "",
+    "description": "",
+    "photos": [],
+    "video": { "file": "", "poster": "", "caption": "" }
+  },
+  "_example": {
+    "date": "October 2025",
+    "duration": "2 days",
+    "description": "Your own words about the trip.",
+    "photos": [ { "file": "sissu1.jpeg", "caption": "Optional caption" } ],
+    "video": { "file": "sissuvideo.mp4", "poster": "posters/sissu.jpg", "caption": "Optional caption" }
+  }
+}

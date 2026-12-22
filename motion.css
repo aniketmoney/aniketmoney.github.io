@@ -1,0 +1,233 @@
+/* =========================================================
+   MOTION LAYER — shared by index.html and weekends.html
+   Rules of the road:
+   - Only transform / translate / scale / opacity / clip-path are animated.
+   - Reveals use keyframe animations + the individual `translate`
+     property, so they never fight the existing hover `transform`s.
+   - Everything hidden for an entrance sits behind `.js` (added in <head>)
+     so the page is fully readable without JavaScript.
+   - prefers-reduced-motion switches all of it off (bottom of file).
+========================================================= */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);      /* expo-ish settle */
+  --ease-io:  cubic-bezier(.77, 0, .18, 1);      /* masks / curtains */
+  --d: 0ms;                                      /* per-element stagger delay */
+}
+
+/* ---------- Scroll progress bar ---------- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1001;
+  background: linear-gradient(90deg, var(--accent), var(--accent-sand));
+  transform: scaleX(0); transform-origin: 0 50%;
+  will-change: transform; pointer-events: none;
+}
+
+/* ---------- Page transition curtain ---------- */
+.page-curtain {
+  position: fixed; inset: 0; z-index: 2000; pointer-events: none;
+  background: var(--accent);
+  transform: scaleY(0); transform-origin: 50% 100%;
+}
+.page-curtain::after {
+  content: attr(data-label);
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-style: italic; color: rgba(255,255,255,.92); letter-spacing: .02em;
+}
+html.is-leaving .page-curtain { animation: curtainIn .5s var(--ease-io) forwards; }
+html.pt-in .page-curtain      { transform: scaleY(1); transform-origin: 50% 0; animation: curtainOut .7s var(--ease-io) .12s forwards; }
+@keyframes curtainIn  { from { transform: scaleY(0); transform-origin: 50% 100%; } to { transform: scaleY(1); transform-origin: 50% 100%; } }
+@keyframes curtainOut { from { transform: scaleY(1); transform-origin: 50% 0; }    to { transform: scaleY(0); transform-origin: 50% 0; } }
+
+/* ---------- Generic reveal (fade-up, staggered via --d) ---------- */
+.js .reveal { opacity: 0; }
+.js .reveal.visible { animation: revealUp .95s var(--ease-out) var(--d) both; }
+@keyframes revealUp {
+  from { opacity: 0; translate: 0 32px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* Reveal variants */
+.js .reveal-left.visible  { animation-name: revealLeft; }
+.js .reveal-scale.visible { animation-name: revealScale; }
+@keyframes revealLeft  { from { opacity: 0; translate: -28px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes revealScale { from { opacity: 0; scale: .94; }          to { opacity: 1; scale: 1; } }
+
+/* ---------- Split-text line/word reveal ---------- */
+.split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.split-word > span { display: inline-block; }
+.js [data-split] .split-word > span { translate: 0 110%; }
+.js [data-split].visible .split-word > span {
+  animation: wordUp 1s var(--ease-out) calc(var(--d, 0ms) + var(--w, 0) * 70ms) both;
+}
+@keyframes wordUp { from { translate: 0 110%; } to { translate: 0 0; } }
+
+/* ---------- Hero intro ---------- */
+.js [data-intro] { opacity: 0; }
+.is-loaded [data-intro] { animation: revealUp 1.1s var(--ease-out) var(--d) both; }
+
+.ln { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.ln-in { display: inline-block; }
+.js .ln-in { translate: 0 112%; }
+.is-loaded .ln-in { animation: wordUp 1.25s var(--ease-out) var(--d) both; }
+
+/* photo frame: curtain-style clip reveal + slow settle of the image */
+.js .photo-frame { clip-path: inset(0 0 100% 0 round 20px); }
+.is-loaded .photo-frame { animation: frameReveal 1.4s var(--ease-io) .25s both; }
+.js .photo-frame img { scale: 1.25; }
+.is-loaded .photo-frame img { animation: settle 1.8s var(--ease-out) .25s both; }
+@keyframes frameReveal { from { clip-path: inset(0 0 100% 0 round 20px); } to { clip-path: inset(0 0 0 0 round 20px); } }
+@keyframes settle { from { scale: 1.25; } to { scale: 1; } }
+
+/* hero name underline draws in after the name lands */
+.js .hero-name em::after { transform: scaleX(0); transform-origin: 0 50%; }
+.is-loaded .hero-name em::after { animation: drawLine 1.2s var(--ease-out) 1.1s both; }
+@keyframes drawLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* hero background: grid drifts slowly, blobs get pointer parallax via --px/--py */
+.hero::before { inset: -40px; animation: gridDrift 26s linear infinite; }
+@keyframes gridDrift { to { transform: translate3d(40px, 40px, 0); } }
+.blob { translate: var(--bx, 0px) var(--by, 0px); will-change: transform; }
+
+/* hero photo pointer parallax (set by JS) */
+.photo-frame { translate: var(--tx, 0px) var(--ty, 0px); }
+
+/* scroll hint is now a link */
+a.hero-scroll-hint { color: var(--ink-4); transition: color var(--tr), opacity .3s ease; width: max-content; }
+a.hero-scroll-hint:hover { color: var(--accent); }
+.hero-scroll-hint.is-hidden { opacity: 0; pointer-events: none; }
+
+/* ---------- Buttons: sheen + arrow nudge ---------- */
+.btn-main, .btn-soft, .btn-resume, .pa-primary, .pa-ghost, .resume-btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn-main::after, .pa-primary::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%);
+  translate: -120% 0; transition: translate .8s var(--ease-out);
+}
+.btn-main:hover::after, .pa-primary:hover::after { translate: 120% 0; }
+.btn-main:active, .btn-soft:active, .btn-resume:active, .pa-primary:active, .pa-ghost:active { scale: .97; }
+.btn-main, .btn-soft, .btn-resume, .pa-primary, .pa-ghost { transition: var(--tr), scale .2s ease, translate .3s var(--ease-out); }
+.pa-primary i, .pa-ghost i, .btn-resume i, .resume-btn i { transition: transform .35s var(--ease-out); }
+.pa-primary:hover i { transform: translate(2px, -2px); }
+.btn-resume:hover i, .resume-btn:hover i { transform: translateY(2px); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- Navigation ---------- */
+.nav-links { position: relative; }
+.nav-links a { position: relative; padding: .35rem 0; display: inline-block; }
+.nav-indicator {
+  position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%;
+  background: var(--accent); border-radius: 2px;
+  transform-origin: 0 50%; transform: translateX(var(--nx, 0px)) scaleX(var(--nw, 0));
+  transition: transform .55s var(--ease-out), opacity .3s ease; opacity: 0; pointer-events: none;
+}
+.nav-indicator.on { opacity: 1; }
+
+/* mobile menu: circular reveal from the hamburger, links stagger in */
+.mobile-menu {
+  display: flex !important; visibility: hidden; pointer-events: none;
+  clip-path: circle(0px at calc(100% - 2.4rem) 2.2rem);
+  transition: clip-path .75s var(--ease-io), visibility 0s linear .75s;
+}
+.mobile-menu.open {
+  visibility: visible; pointer-events: auto;
+  clip-path: circle(150vmax at calc(100% - 2.4rem) 2.2rem);
+  transition: clip-path .85s var(--ease-io), visibility 0s;
+}
+.mobile-menu ul li { opacity: 0; translate: 0 26px; transition: opacity .5s ease, translate .7s var(--ease-out); }
+.mobile-menu.open ul li { opacity: 1; translate: 0 0; transition-delay: calc(.28s + var(--i, 0) * 70ms); }
+.hamburger span { transition: transform .45s var(--ease-out), opacity .25s ease; transform-origin: center; }
+.hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+body.menu-open { overflow: hidden; }
+
+/* ---------- Section headings ---------- */
+.s-eyebrow { position: relative; display: inline-block; }
+.js .s-eyebrow::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px;
+  background: var(--accent); opacity: .4; transform: scaleX(0); transform-origin: 0 50%;
+}
+.js .s-eyebrow.visible::after { animation: drawLine 1.1s var(--ease-out) .2s both; }
+
+/* ---------- Project rows -> lifted cards (no layout shift) ---------- */
+.project-item { position: relative; isolation: isolate; padding-left: 0 !important; }
+.project-item:hover { background: transparent; border-radius: 0; }
+.project-item::before {
+  content: ''; position: absolute; inset: .6rem -1.25rem; z-index: -1;
+  border-radius: var(--radius); background: var(--bg-card);
+  border: 1px solid var(--border-med); box-shadow: var(--shadow-md);
+  opacity: 0; scale: .985; transition: opacity .45s var(--ease-out), scale .6s var(--ease-out);
+}
+.project-item:hover::before, .project-item:focus-within::before { opacity: 1; scale: 1; }
+.pi-body, .pi-left { transition: transform .6s var(--ease-out); }
+.project-item:hover .pi-body, .project-item:hover .pi-left { transform: translateX(.35rem); }
+.pi-line { transform-origin: 0 0; }
+.js .project-item .pi-line { transform: scaleY(0); }
+.js .project-item.visible .pi-line { animation: growY 1.2s var(--ease-out) calc(var(--d) + .25s) both; }
+@keyframes growY { to { transform: scaleY(1); } }
+.pi-stack code { transition: transform .3s var(--ease-out), border-color .3s ease, color .3s ease; }
+.project-item:hover .pi-stack code { border-color: var(--accent); }
+.pi-stack code:hover { transform: translateY(-2px); }
+
+/* ---------- Certificates: masked image reveal + lightbox hint ---------- */
+.cert-tile { transition: box-shadow var(--tr), transform .6s var(--ease-out), border-color var(--tr); }
+.cert-preview img { transition: transform 1s var(--ease-out); }
+.js .cert-tile .cert-preview { clip-path: inset(0 0 100% 0); }
+.js .cert-tile.visible .cert-preview { animation: maskDown 1.1s var(--ease-io) calc(var(--d) + .1s) both; }
+@keyframes maskDown { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.cert-lens a { cursor: zoom-in; }
+
+/* ---------- Other cards: smoother lifts ---------- */
+.about-card, .cl-item, .hob-card, .skill-block, .pill { transition: transform .55s var(--ease-out), box-shadow .4s ease, border-color .4s ease, color .3s ease, background .3s ease; }
+.hob-trips-card { cursor: pointer; }
+.hob-trips-card:focus-visible { outline-offset: 4px; }
+
+/* ---------- Lightbox ---------- */
+.lb {
+  position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center;
+  background: rgba(10,12,16,.92); opacity: 0; visibility: hidden;
+  transition: opacity .4s ease, visibility 0s linear .4s;
+}
+.lb.open { opacity: 1; visibility: visible; transition: opacity .4s ease, visibility 0s; }
+.lb-stage { position: relative; max-width: min(92vw, 1200px); max-height: 82vh; display: grid; place-items: center; touch-action: pan-y; }
+.lb-img {
+  max-width: 100%; max-height: 82vh; border-radius: 10px; object-fit: contain;
+  box-shadow: 0 30px 80px rgba(0,0,0,.5);
+  opacity: 0; scale: .94; translate: 0 14px;
+}
+.lb.open .lb-img.in { animation: lbIn .7s var(--ease-out) both; }
+.lb-img.swap-next { animation: lbNext .55s var(--ease-out) both !important; }
+.lb-img.swap-prev { animation: lbPrev .55s var(--ease-out) both !important; }
+@keyframes lbIn   { from { opacity: 0; scale: .94; translate: 0 14px; } to { opacity: 1; scale: 1; translate: 0 0; } }
+@keyframes lbNext { from { opacity: 0; translate: 48px 0; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes lbPrev { from { opacity: 0; translate: -48px 0; } to { opacity: 1; translate: 0 0; scale: 1; } }
+.lb-cap { position: absolute; left: 0; right: 0; bottom: 1.4rem; text-align: center; color: rgba(255,255,255,.85); font-size: .9rem; padding: 0 4.5rem; min-height: 1.4rem; }
+.lb-count { position: absolute; top: 1.3rem; left: 1.5rem; color: rgba(255,255,255,.6); font-family: var(--mono); font-size: .78rem; letter-spacing: .1em; }
+.lb-btn {
+  position: absolute; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.08); color: #fff; cursor: pointer; font-size: 1rem;
+  display: grid; place-items: center; transition: background .3s ease, transform .4s var(--ease-out);
+}
+.lb-btn:hover { background: var(--accent); transform: scale(1.08); }
+.lb-close { top: 1rem; right: 1.25rem; }
+.lb-prev { left: 1.25rem; top: 50%; margin-top: -23px; }
+.lb-next { right: 1.25rem; top: 50%; margin-top: -23px; }
+.lb[data-single="true"] .lb-prev, .lb[data-single="true"] .lb-next, .lb[data-single="true"] .lb-count { display: none; }
+body.lb-open { overflow: hidden; }
+
+/* ---------- Reduced motion: switch everything off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important;
+  }
+  .js .reveal, .js [data-intro], .js [data-split] .split-word > span, .js .ln-in { opacity: 1 !important; translate: none !important; }
+  .js .photo-frame, .js .cert-tile .cert-preview { clip-path: none !important; }
+  .js .photo-frame img { scale: 1 !important; }
+  .js .project-item .pi-line, .js .hero-name em::after { transform: none !important; }
+  .js .s-eyebrow::after { transform: none !important; }
+  .blob, .hero::before, .scroll-thumb, .avail-dot, .er-dot, .cursor { animation: none !important; }
+  .scroll-progress, .page-curtain { display: none !important; }
+}
